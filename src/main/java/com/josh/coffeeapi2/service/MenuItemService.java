@@ -6,7 +6,7 @@ import com.josh.coffeeapi2.repository.MenuItemRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-import java.util.Optional;
+
 
 @Service
 public class MenuItemService {
@@ -24,7 +24,7 @@ public class MenuItemService {
     public MenuItem getMenuItem (Long id) {
         return menuItemRepository
                 .findById(id)
-                .orElseThrow(() -> new MenuItemNotFoundException());
+                .orElseThrow(() -> new MenuItemNotFoundException(id));
     }
 
     public MenuItem createMenuItem(MenuItem menuItem) {
