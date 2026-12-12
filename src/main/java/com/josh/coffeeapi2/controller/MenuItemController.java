@@ -1,6 +1,7 @@
 package com.josh.coffeeapi2.controller;
 
 import com.josh.coffeeapi2.model.MenuItem;
+import com.josh.coffeeapi2.repository.MenuItemRepository;
 import com.josh.coffeeapi2.service.MenuItemService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -8,34 +9,52 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @RestController
-@RequestMapping("/api")
+@RequestMapping("/api/menu")
 public class MenuItemController {
 
+    private final MenuItemRepository menuItemRepository;
     private final MenuItemService menuItemService;
 
-    public MenuItemController(MenuItemService menuItemService) {
+    public MenuItemController(MenuItemService menuItemService, MenuItemRepository menuItemRepository) {
         this.menuItemService = menuItemService;
+        this.menuItemRepository = menuItemRepository;
     }
 
     // GET ALL ITEMS
-    @GetMapping("/menu")
+    @GetMapping("/")
     public List<MenuItem> getAllMenuItems() {
         return menuItemService.getAllMenuItems() ;
     }
+    
+    // GET MENU ITEM BY ID
+    @GetMapping("/{id}")
+    public ResponseEntity<MenuItem> findMenuItemById(@PathVariable Long id) {
+        MenuItem menuItem = menuItemService.getMenuItem(id);
+        return ResponseEntity.ok(menuItem);
+    }
 
-    // POST
-    @PostMapping("/menu")
+    // POST Create Menu Item
+    @PostMapping("/")
     public ResponseEntity<MenuItem> createMenuItem(
             @RequestBody MenuItem menuItem) {
         MenuItem newMenuItem = menuItemService.createMenuItem(menuItem);
         return ResponseEntity.status(HttpStatus.CREATED).body(newMenuItem);
     }
 
-    // GET MENU ITEM BY ID
-    @GetMapping("/menu/{id}")
-    public ResponseEntity<MenuItem> findMenuItemById(@PathVariable Long id) {
-        MenuItem menuItem = menuItemService.getMenuItem(id);
-        return ResponseEntity.ok(menuItem);
+    // PUT Update Menu Item
+    @PutMapping("/{id}")
+    public ResponseEntity<MenuItem> updateMenuItem(
+            @PathVariable Long id,
+            @RequestBody MenuItem menuItem) {
+        MenuItem updatedMenuItem = menuItemService.updateMenuItem(id, menuItem);
+        return ResponseEntity.ok(updatedMenuItem);
     }
+
+    // DELETE MENU ITEM
+    @DeleteMapping("/{id}")
+    void deleteMenuItem(@PathVariable long id) {
+        menuItemRepository.deleteById(id);
+    } 
 }
