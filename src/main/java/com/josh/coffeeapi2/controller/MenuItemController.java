@@ -3,7 +3,11 @@ package com.josh.coffeeapi2.controller;
 import com.josh.coffeeapi2.model.MenuItem;
 import com.josh.coffeeapi2.repository.MenuItemRepository;
 import com.josh.coffeeapi2.service.MenuItemService;
+
+import jakarta.validation.Valid;
+
 import org.springframework.http.HttpStatus;
+import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -27,7 +31,7 @@ public class MenuItemController {
     public List<MenuItem> getAllMenuItems() {
         return menuItemService.getAllMenuItems() ;
     }
-    
+
     // GET MENU ITEM BY ID
     @GetMapping("/{id}")
     public ResponseEntity<MenuItem> findMenuItemById(@PathVariable Long id) {
@@ -38,7 +42,7 @@ public class MenuItemController {
     // POST Create Menu Item
     @PostMapping("/")
     public ResponseEntity<MenuItem> createMenuItem(
-            @RequestBody MenuItem menuItem) {
+            @RequestBody @Valid MenuItem menuItem) {
         MenuItem newMenuItem = menuItemService.createMenuItem(menuItem);
         return ResponseEntity.status(HttpStatus.CREATED).body(newMenuItem);
     }
@@ -47,14 +51,16 @@ public class MenuItemController {
     @PutMapping("/{id}")
     public ResponseEntity<MenuItem> updateMenuItem(
             @PathVariable Long id,
-            @RequestBody MenuItem menuItem) {
+            @RequestBody @Valid MenuItem menuItem) {
         MenuItem updatedMenuItem = menuItemService.updateMenuItem(id, menuItem);
         return ResponseEntity.ok(updatedMenuItem);
     }
 
     // DELETE MENU ITEM
     @DeleteMapping("/{id}")
-    void deleteMenuItem(@PathVariable long id) {
-        menuItemRepository.deleteById(id);
+    public ResponseEntity<Void> deleteMenuItem(@PathVariable Long id) {
+        menuItemService.deleteMenuItem(id);
+        return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
+
     } 
 }

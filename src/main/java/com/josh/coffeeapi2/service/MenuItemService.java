@@ -36,10 +36,8 @@ public class MenuItemService {
     }
 
     public MenuItem updateMenuItem( Long id, MenuItem updatedMenuItem){
-        MenuItem existingItem = menuItemRepository
-                .findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Menu item not found"));
+        MenuItem existingItem = getMenuItem(id);
+
         existingItem.setName(updatedMenuItem.getName());
         existingItem.setPrice(updatedMenuItem.getPrice());
         existingItem.setDescription(updatedMenuItem.getDescription());
@@ -47,15 +45,11 @@ public class MenuItemService {
         existingItem.setIsAvailable(updatedMenuItem.getIsAvailable());
         existingItem.setIsSpecial(updatedMenuItem.getIsSpecial());
 
-        menuItemRepository.save(existingItem);
-        return existingItem;
+        return menuItemRepository.save(existingItem);
     }
 
     public void deleteMenuItem(Long id){
-        MenuItem existingItem = menuItemRepository
-                .findById(id)
-                .orElseThrow(() ->
-                        new RuntimeException("Menu item does not exist, cannot delete"));
+        MenuItem existingItem = getMenuItem(id);
         menuItemRepository.delete(existingItem);
     }
 

@@ -3,6 +3,9 @@ package com.josh.coffeeapi2.model;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.Id;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Positive;
 
 import java.math.BigDecimal;
 
@@ -13,30 +16,24 @@ public class MenuItem {
     @GeneratedValue
     private Long id;
 
+    @NotBlank
     private String name;
 
+    
     private String description;
 
+    @NotNull
+    @Positive
     private BigDecimal price;
 
+    @NotBlank
     private String category;
 
-    private Boolean isSpecial;
+    private boolean isSpecial = false;
 
-    private Boolean isAvailable;
+    private boolean isAvailable = true;
 
     public MenuItem(){}
-
-
-    public MenuItem(Long id, String name, String description, BigDecimal price, String category, Boolean isAvailable, Boolean isSpecial){
-        this.id = id;
-        this.name = name;
-        this.description = description;
-        this.price = price;
-        this.category = category;
-        this.isAvailable = isAvailable;
-        this.isSpecial = isSpecial;
-    }
 
     public Long getId() {
         return id;
@@ -58,11 +55,11 @@ public class MenuItem {
         return category;
     }
 
-    public Boolean getIsSpecial() {
+    public boolean getIsSpecial() {
         return isSpecial;
     }
 
-    public Boolean getIsAvailable() {
+    public boolean getIsAvailable() {
         return isAvailable;
     }
 
@@ -86,11 +83,11 @@ public class MenuItem {
         this.category = category;
     }
 
-    public void setIsSpecial(Boolean special) {
+    public void setIsSpecial(boolean special) {
         isSpecial = special;
     }
 
-    public void setIsAvailable(Boolean available) {
+    public void setIsAvailable(boolean available) {
         isAvailable = available;
     }
 }
