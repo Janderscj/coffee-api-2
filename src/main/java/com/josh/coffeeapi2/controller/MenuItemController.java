@@ -7,7 +7,6 @@ import com.josh.coffeeapi2.service.MenuItemService;
 import jakarta.validation.Valid;
 
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,12 +17,10 @@ import java.util.List;
 @RequestMapping("/api/menu")
 public class MenuItemController {
 
-    private final MenuItemRepository menuItemRepository;
     private final MenuItemService menuItemService;
 
-    public MenuItemController(MenuItemService menuItemService, MenuItemRepository menuItemRepository) {
+    public MenuItemController(MenuItemService menuItemService) {
         this.menuItemService = menuItemService;
-        this.menuItemRepository = menuItemRepository;
     }
 
     // GET ALL ITEMS
