@@ -1,7 +1,6 @@
 package com.josh.coffeeapi2.controller;
 
 import com.josh.coffeeapi2.model.MenuItem;
-import com.josh.coffeeapi2.repository.MenuItemRepository;
 import com.josh.coffeeapi2.service.MenuItemService;
 
 import jakarta.validation.Valid;
@@ -11,7 +10,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-
 
 @RestController
 @RequestMapping("/api/menu")
@@ -24,9 +22,9 @@ public class MenuItemController {
     }
 
     // GET ALL ITEMS
-    @GetMapping("/")
+    @GetMapping()
     public List<MenuItem> getAllMenuItems() {
-        return menuItemService.getAllMenuItems() ;
+        return menuItemService.getAllMenuItems();
     }
 
     // GET MENU ITEM BY ID
@@ -37,7 +35,7 @@ public class MenuItemController {
     }
 
     // POST Create Menu Item
-    @PostMapping("/")
+    @PostMapping()
     public ResponseEntity<MenuItem> createMenuItem(
             @RequestBody @Valid MenuItem menuItem) {
         MenuItem newMenuItem = menuItemService.createMenuItem(menuItem);
@@ -59,5 +57,5 @@ public class MenuItemController {
         menuItemService.deleteMenuItem(id);
         return ResponseEntity.status(HttpStatus.NO_CONTENT).build();
 
-    } 
+    }
 }
