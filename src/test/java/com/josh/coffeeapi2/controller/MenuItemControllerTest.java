@@ -1,5 +1,14 @@
 package com.josh.coffeeapi2.controller;
 
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
+
+import java.math.BigDecimal;
+
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -7,8 +16,9 @@ import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.transaction.annotation.Transactional;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
-import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
+
+import com.josh.coffeeapi2.model.MenuItem;
+import com.josh.coffeeapi2.repository.MenuItemRepository;
 
 @SpringBootTest
 @AutoConfigureMockMvc
@@ -16,10 +26,39 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 public class MenuItemControllerTest {
 
     @Autowired
+    private MenuItemRepository menuItemRepository;
+
+    private MenuItem savedItem;
+
+    @Autowired
     private MockMvc mockMvc;
 
+    @BeforeEach
+    void setup() {
+        MenuItem item = new MenuItem();
+        item.setName("Coffee");
+        item.setPrice(BigDecimal.valueOf(2.55));
+        item.setCategory("hot");
+        savedItem = menuItemRepository.save(item);
+
+    }
+
     @Test
-    void getMissingItemReturns404() throws Exception {
+    void getAllMenuItemsReturns200() throws Exception {
+        mockMvc.perform(get("/api/menu"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$[0].name").value("Coffee"));
+    }
+
+    @Test
+    void getMenuItemByIdReturns200AndMenuItem() throws Exception {
+        mockMvc.perform(get("/api/menu/{id}", savedItem.getId()))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.name").value("Coffee"));
+    }
+
+    @Test
+    void getMissingItemByIdReturns404() throws Exception {
         mockMvc.perform(get("/api/menu/999"))
                 .andExpect(status().isNotFound())
                 .andExpect(jsonPath("$.error").value("Menu item 999 not found"));
@@ -50,5 +89,14 @@ public class MenuItemControllerTest {
                 .content(json))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.name").value("must not be blank"));
+    }
+
+    @Test
+    void deleteItemReturns204AndDeletesIt() throws Exception {
+        mockMvc.perform(delete("/api/menu/{id}", savedItem.getId()))
+                .andExpect(status().isNoContent());
+
+        mockMvc.perform(get("/api/menu/{id}", savedItem.getId()))
+                .andExpect(status().isNotFound());
     }
 }
