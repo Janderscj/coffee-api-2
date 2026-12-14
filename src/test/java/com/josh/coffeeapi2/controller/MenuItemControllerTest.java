@@ -1,8 +1,10 @@
 package com.josh.coffeeapi2.controller;
 
+import static org.mockito.Answers.valueOf;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -92,6 +94,36 @@ public class MenuItemControllerTest {
     }
 
     @Test
+    void updateMenuItemReturns200AndUpdatedPrice() throws Exception {
+        String json = """
+                {"name":"Coffee","price":2.25,"category":"hot"}
+                """;
+
+        mockMvc.perform(put("/api/menu/{id}", savedItem.getId())
+                .contentType(MediaType.APPLICATION_JSON).content(json))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.price").value(2.25));
+    }
+
+    @Test
+    void updateMenuItemWithInvalidBodyReturns400() throws Exception {
+        String json = """
+                {"name":"","price":2.25,"category":""}
+                """;
+
+        mockMvc.perform(put("/api/menu/{id}", savedItem.getId())
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isBadRequest());
+    }
+
+    @Test
+    void deleteMenuItemThatDoesntExistReturns404() throws Exception {
+        mockMvc.perform(delete("/api/menu/999"))
+                .andExpect(status().isNotFound());
+    }
+
+    @Test
     void deleteItemReturns204AndDeletesIt() throws Exception {
         mockMvc.perform(delete("/api/menu/{id}", savedItem.getId()))
                 .andExpect(status().isNoContent());
@@ -99,4 +131,17 @@ public class MenuItemControllerTest {
         mockMvc.perform(get("/api/menu/{id}", savedItem.getId()))
                 .andExpect(status().isNotFound());
     }
+
+    @Test
+    void updateMenuItemThatDoesntExistReturns404() throws Exception {
+        String json = """
+                {"name":"Coffee","price":2.25,"category":"hot"}
+                """;
+
+        mockMvc.perform(put("/api/menu/999")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(json))
+                .andExpect(status().isNotFound());
+    }
+
 }
