@@ -1,5 +1,7 @@
 # coffee-api-2
 
+[![CI](https://github.com/Janderscj/coffee-api-2/actions/workflows/ci.yml/badge.svg)](https://github.com/Janderscj/coffee-api-2/actions/workflows/ci.yml)
+
 A Spring Boot rebuild of my [Coffee-Api](https://github.com/Janderscj/Coffee-Api) (originally Express + MongoDB), built to compare the two frameworks side by side.
 
 ## Tech stack
@@ -21,13 +23,13 @@ The API runs at `http://localhost:8080`. The database is in-memory, so data rese
 
 ## Endpoints
 
-| Method | Path | Description | Success |
-|--------|------|-------------|---------|
-| GET | `/api/menu` | Get all menu items | 200 |
-| GET | `/api/menu/{id}` | Get one menu item | 200 |
-| POST | `/api/menu` | Create a menu item | 201 |
-| PUT | `/api/menu/{id}` | Replace a menu item | 200 |
-| DELETE | `/api/menu/{id}` | Delete a menu item | 204 |
+| Method | Path             | Description         | Success |
+| ------ | ---------------- | ------------------- | ------- |
+| GET    | `/api/menu`      | Get all menu items  | 200     |
+| GET    | `/api/menu/{id}` | Get one menu item   | 200     |
+| POST   | `/api/menu`      | Create a menu item  | 201     |
+| PUT    | `/api/menu/{id}` | Replace a menu item | 200     |
+| DELETE | `/api/menu/{id}` | Delete a menu item  | 204     |
 
 ### Example request
 
@@ -41,7 +43,7 @@ curl -X POST http://localhost:8080/api/menu \
 
 ## Error responses
 
-| Case | Status | Body |
-|------|--------|------|
-| Item not found | 404 | `{"error":"Menu item 999 not found"}` |
-| Validation failed | 400 | `{"name":"must not be blank","price":"must not be null"}` |
+| Case              | Status | Body                                                      |
+| ----------------- | ------ | --------------------------------------------------------- |
+| Item not found    | 404    | `{"error":"Menu item 999 not found"}`                     |
+| Validation failed | 400    | `{"name":"must not be blank","price":"must not be null"}` |
