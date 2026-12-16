@@ -7,19 +7,28 @@ A Spring Boot rebuild of my [Coffee-Api](https://github.com/Janderscj/Coffee-Api
 ## Tech stack
 
 - Java 25, Spring Boot 4
-- Spring Data JPA with an H2 in-memory database
+- Spring Data JPA with Postgres 17 in Docker
+- H2 for tests
 - Bean Validation for request checks
 - Maven (wrapper included)
 
 ## Running it locally
 
-Requires JDK 25.
+Requires JDK 25 and Docker.
 
-```
-./mvnw spring-boot:run
-```
+1. Create the `.env` and fill in values
 
-The API runs at `http://localhost:8080`. The database is in-memory, so data resets on every restart.
+    ``` cp .env.example .env ```
+   
+2. Start the database
+
+   ``` docker compose up -d ```
+
+3. Run the app 
+
+   ``` ./mvnw spring-boot:run ```
+
+The API runs at `http://localhost:8080`.
 
 ## Endpoints
 
@@ -47,3 +56,13 @@ curl -X POST http://localhost:8080/api/menu \
 | ----------------- | ------ | --------------------------------------------------------- |
 | Item not found    | 404    | `{"error":"Menu item 999 not found"}`                     |
 | Validation failed | 400    | `{"name":"must not be blank","price":"must not be null"}` |
+
+## Testing
+
+Run tests with
+```
+./mvnw test
+```
+- Tests use MockMvc to test every endpoint.
+- Uses H2 in-memory database, no Docker or .env needed.
+- GitHub Actions runs them on every push and PR.
